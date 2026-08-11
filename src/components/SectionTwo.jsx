@@ -28,7 +28,7 @@ export const SectionTwo = () => {
   return (
     <section 
       ref={sectionRef}
-      id="arena" 
+      id="about" 
       className="relative w-full min-h-screen bg-[#050505] flex items-center justify-center overflow-hidden select-none py-16 perspective-1000"
     >
       {/* Scroll Katana Slash Divider Line */}

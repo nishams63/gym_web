@@ -3,7 +3,7 @@ import { Flame, MapPin, Mail, Phone, Share2, Globe, Shield } from 'lucide-react'
 
 export const Footer = () => {
   return (
-    <footer className="bg-[#030303] border-t border-white/10 py-16 px-6 md:px-12 text-[#A7A7A7] text-sm">
+    <footer id="contact" className="bg-[#030303] border-t border-white/10 py-16 px-6 md:px-12 text-[#A7A7A7] text-sm">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
         
         {/* Col 1 Brand */}

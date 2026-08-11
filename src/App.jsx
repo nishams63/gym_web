@@ -5,6 +5,8 @@ import HeroSection from './components/HeroSection';
 import SectionTwo from './components/SectionTwo';
 import ThePathSection from './components/ThePathSection';
 import ProgramsSection from './components/ProgramsSection';
+import CoachesSection from './components/CoachesSection';
+import PricingSection from './components/PricingSection';
 import Footer from './components/Footer';
 import VideoModal from './components/VideoModal';
 import JoinModal from './components/JoinModal';
@@ -75,6 +77,16 @@ export function App() {
 
         {/* Section 05: Featured Programs */}
         <ProgramsSection 
+          onOpenJoinModal={() => setIsJoinModalOpen(true)}
+        />
+
+        {/* Section 06: Master Coaches */}
+        <CoachesSection 
+          onOpenJoinModal={() => setIsJoinModalOpen(true)}
+        />
+
+        {/* Section 07: Pricing Tiers */}
+        <PricingSection 
           onOpenJoinModal={() => setIsJoinModalOpen(true)}
         />
       </main>

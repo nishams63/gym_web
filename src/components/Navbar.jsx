@@ -18,15 +18,36 @@ export const Navbar = ({ onOpenJoinModal }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+      setIsScrolled(window.scrollY > 40);
+
+      // Dynamically detect active section based on scroll position
+      const scrollPosition = window.scrollY + 180;
+      for (let i = navLinks.length - 1; i >= 0; i--) {
+        const link = navLinks[i];
+        const el = document.querySelector(link.href);
+        if (el && el.offsetTop <= scrollPosition) {
+          setActiveNav(link.name);
+          break;
+        }
       }
     };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleNavClick = (e, link) => {
+    e.preventDefault();
+    setActiveNav(link.name);
+    const targetElement = document.querySelector(link.href);
+    if (targetElement) {
+      const offsetTop = targetElement.offsetTop - 70;
+      window.scrollTo({
+        top: offsetTop > 0 ? offsetTop : 0,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   return (
     <motion.header
@@ -42,7 +63,11 @@ export const Navbar = ({ onOpenJoinModal }) => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
         
         {/* Left Logo */}
-        <a href="#home" className="flex items-center space-x-2 group">
+        <a 
+          href="#home" 
+          onClick={(e) => handleNavClick(e, { name: 'Home', href: '#home' })}
+          className="flex items-center space-x-2 group cursor-pointer"
+        >
           <div className="w-8 h-8 rounded-sm bg-[#E10600] flex items-center justify-center shadow-red-glow-sm group-hover:scale-105 transition-transform">
             <Flame className="w-5 h-5 text-white" />
           </div>
@@ -64,9 +89,9 @@ export const Navbar = ({ onOpenJoinModal }) => {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={() => setActiveNav(link.name)}
-                className={`relative py-1 text-sm font-medium tracking-wide transition-colors ${
-                  isActive ? 'text-white' : 'text-[#F5F5F5]/80 hover:text-white'
+                onClick={(e) => handleNavClick(e, link)}
+                className={`relative py-1 text-sm font-medium tracking-wide transition-colors cursor-pointer ${
+                  isActive ? 'text-white font-semibold' : 'text-[#F5F5F5]/80 hover:text-white'
                 }`}
               >
                 {link.name}
@@ -95,7 +120,7 @@ export const Navbar = ({ onOpenJoinModal }) => {
             whileHover={{ scale: 1.04, y: -2, boxShadow: '0 0 25px rgba(225, 6, 0, 0.55)' }}
             whileTap={{ scale: 0.98 }}
             onClick={onOpenJoinModal}
-            className="bg-[#E10600] text-white px-6 py-2.5 rounded-md font-semibold text-sm tracking-wider uppercase shadow-red-glow transition-all duration-200 border border-red-500/30"
+            className="bg-[#E10600] text-white px-6 py-2.5 rounded-md font-semibold text-sm tracking-wider uppercase shadow-red-glow transition-all duration-200 border border-red-500/30 cursor-pointer"
           >
             JOIN NOW
           </motion.button>
@@ -104,7 +129,7 @@ export const Navbar = ({ onOpenJoinModal }) => {
         {/* Mobile Hamburger Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-white p-2 focus:outline-none"
+          className="md:hidden text-white p-2 focus:outline-none cursor-pointer"
           aria-label="Toggle Navigation Menu"
         >
           {mobileMenuOpen ? <X className="w-7 h-7 text-[#E10600]" /> : <Menu className="w-7 h-7" />}
@@ -126,11 +151,11 @@ export const Navbar = ({ onOpenJoinModal }) => {
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={() => {
-                    setActiveNav(link.name);
+                  onClick={(e) => {
                     setMobileMenuOpen(false);
+                    handleNavClick(e, link);
                   }}
-                  className={`text-lg font-medium tracking-wider py-1 ${
+                  className={`text-lg font-medium tracking-wider py-1 cursor-pointer ${
                     activeNav === link.name ? 'text-[#E10600] font-bold' : 'text-white/80'
                   }`}
                 >

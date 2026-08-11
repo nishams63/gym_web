@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ronin-bg: #050505;
+  --color-ronin-red: #E10600;
+  --color-ronin-white: #F5F5F5;
+  --color-ronin-gray: #A7A7A7;
+  --color-ronin-card: #0D0D0D;
+  --font-bebas: "Bebas Neue", "Anton", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: #050505;
+    color: #F5F5F5;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, .font-bebas {
+    font-family: 'Bebas Neue', 'Anton', sans-serif;
+  }
+}
+
+/* Custom noise overlay */
+.bg-noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Glowing red text animation */
+.text-glow-red {
+  text-shadow: 0 0 25px rgba(225, 6, 0, 0.7), 0 0 50px rgba(225, 6, 0, 0.4);
+}
+
+.shadow-red-glow {
+  box-shadow: 0 0 25px rgba(225, 6, 0, 0.45);
+}
+
+.shadow-red-glow-sm {
+  box-shadow: 0 0 12px rgba(225, 6, 0, 0.35);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #E10600;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff2a24;
+}

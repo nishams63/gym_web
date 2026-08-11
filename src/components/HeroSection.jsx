@@ -159,12 +159,12 @@ export const HeroSection = ({ onOpenWatchVideo, onOpenJoinModal }) => {
             </h1>
           </motion.div>
 
-          {/* Description */}
+          {/* Description with Futuristic Lyon / Teko Display Font */}
           <motion.p 
             variants={fadeInDesc}
-            className="text-[#A7A7A7] text-sm sm:text-base md:text-lg leading-relaxed max-w-[400px] font-normal drop-shadow-md"
+            className="font-lyon text-xl sm:text-2xl md:text-[26px] text-white/90 leading-tight max-w-[460px] tracking-[0.14em] uppercase drop-shadow-lg"
           >
-            Ronin Fitness is more than a gym. Build strength, forge discipline, and become unstoppable.
+            Ronin Fitness is more than a gym. Build strength, forge discipline, and become <span className="text-[#E10600] text-glow-red">unstoppable</span>.
           </motion.p>
 
           {/* Action Buttons */}

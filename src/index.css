@@ -8,6 +8,9 @@
   --color-ronin-card: #0D0D0D;
   --font-bebas: "Bebas Neue", "Anton", sans-serif;
   --font-inter: "Inter", sans-serif;
+  --font-teko: "Teko", sans-serif;
+  --font-oxanium: "Oxanium", sans-serif;
+  --font-lyon: "Teko", "Oxanium", "Chakra Petch", sans-serif;
 }
 
 @layer base {
@@ -20,6 +23,24 @@
   h1, h2, h3, .font-bebas {
     font-family: 'Bebas Neue', 'Anton', sans-serif;
   }
+}
+
+/* Custom Futuristic Display Font (Lyon / Teko / Oxanium style) */
+.font-lyon {
+  font-family: 'Teko', 'Oxanium', 'Chakra Petch', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.font-oxanium {
+  font-family: 'Oxanium', sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.font-teko {
+  font-family: 'Teko', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 /* Custom noise overlay */

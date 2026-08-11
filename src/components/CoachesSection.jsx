@@ -20,7 +20,7 @@ export const CoachesSection = ({ onOpenJoinModal }) => {
       bio: 'Specializes in high-velocity neuromuscular adaptation and athletic body composition.',
       badge: 'ELITE',
       image: '/path_02.png',
-      stats: 'NAT'L CHAMP'
+      stats: "NAT'L CHAMP"
     },
     {
       name: 'HIROSHI TANAKA',

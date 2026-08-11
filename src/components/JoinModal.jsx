@@ -79,14 +79,14 @@ export const JoinModal = ({ isOpen, onClose }) => {
               </div>
               <h3 className="font-bebas text-4xl text-white tracking-wider">WELCOME TO THE RONIN WAY</h3>
               <p className="text-[#A7A7A7] text-sm max-w-sm">
-                Your application has been synced to Supabase database. A Master Coach will reach out shortly.
+                Your application has been received. A Master Coach will reach out shortly.
               </p>
             </motion.div>
           ) : (
             <div>
               <div className="flex items-center space-x-2 mb-2">
                 <Flame className="w-6 h-6 text-[#E10600]" />
-                <span className="text-[#E10600] text-xs font-bold tracking-widest uppercase">SUPABASE POWERED APPLICATION</span>
+                <span className="text-[#E10600] text-xs font-bold tracking-widest uppercase">RONIN MEMBERSHIP PASS</span>
               </div>
               
               <h2 className="font-bebas text-4xl text-white tracking-wider mb-2">FORGE YOUR DESTINY</h2>

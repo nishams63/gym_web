@@ -48,7 +48,7 @@ export const VideoModal = ({ isOpen, onClose }) => {
             {/* Embedded High-Quality Cinematic Video Preview */}
             <iframe 
               className="w-full h-full object-cover"
-              src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&mute=0&controls=1" 
+              src="https://www.youtube.com/embed/L0jIPHnM47c?autoplay=1&mute=0&controls=1&rel=0" 
               title="Ronin Fitness Cinematic Trailer"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen

@@ -75,3 +75,26 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #ff2a24;
 }
+
+/* Performance: GPU-accelerated compositing for scroll animations */
+section {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100vh;
+}
+
+/* Force hardware acceleration on animated overlays */
+.pointer-events-none {
+  transform: translateZ(0);
+}
+
+/* Reduce paint areas for fixed elements */
+.fixed {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Smooth image rendering */
+img, video {
+  content-visibility: auto;
+}

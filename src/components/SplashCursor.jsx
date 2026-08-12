@@ -958,7 +958,14 @@ export function SplashCursor({
     }
 
     let firstMouseMoveHandled = false;
+    let lastMoveTime = 0;
+    const MOVE_THROTTLE = 16; // ~60fps max for input events
+
     function handleMouseMove(e) {
+      const now = performance.now();
+      if (now - lastMoveTime < MOVE_THROTTLE) return;
+      lastMoveTime = now;
+
       let pointer = pointers[0];
       let posX = scaleByPixelRatio(e.clientX);
       let posY = scaleByPixelRatio(e.clientY);
@@ -982,6 +989,10 @@ export function SplashCursor({
     }
 
     function handleTouchMove(e) {
+      const now = performance.now();
+      if (now - lastMoveTime < MOVE_THROTTLE) return;
+      lastMoveTime = now;
+
       const touches = e.targetTouches;
       let pointer = pointers[0];
       for (let i = 0; i < touches.length; i++) {
@@ -1000,9 +1011,9 @@ export function SplashCursor({
     }
 
     window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('touchstart', handleTouchStart);
-    window.addEventListener('touchmove', handleTouchMove, false);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
     window.addEventListener('touchend', handleTouchEnd);
 
     updateFrame();

@@ -20,12 +20,14 @@ export function App() {
   // Initialize Lenis Smooth Scroll Engine — optimized for 60fps fluidity
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.4,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       smoothTouch: false,
       touchMultiplier: 1.5,
       infinite: false,
+      lerp: 0.1,
+      wheelMultiplier: 0.8,
     });
 
     function raf(time) {
@@ -46,13 +48,15 @@ export function App() {
       <SplashCursor 
         COLOR="#E10600"
         RAINBOW_MODE={false}
-        SIM_RESOLUTION={64}
-        DYE_RESOLUTION={512}
-        DENSITY_DISSIPATION={4.0}
-        VELOCITY_DISSIPATION={2.5}
-        PRESSURE_ITERATIONS={10}
-        SPLAT_RADIUS={0.08}
-        SPLAT_FORCE={2000}
+        SIM_RESOLUTION={32}
+        DYE_RESOLUTION={256}
+        DENSITY_DISSIPATION={4.5}
+        VELOCITY_DISSIPATION={3.0}
+        PRESSURE_ITERATIONS={4}
+        SPLAT_RADIUS={0.06}
+        SPLAT_FORCE={1200}
+        SHADING={false}
+        CURL={0}
       />
 
       {/* Samurai Katana Scroll FX (Edge Rail & Top Beam) */}

@@ -99,7 +99,9 @@ export const HeroSection = ({ onOpenWatchVideo, onOpenJoinModal }) => {
           loop
           muted
           playsInline
+          preload="metadata"
           className="w-full h-full object-cover object-center filter contrast-[1.08] brightness-[0.88] select-none"
+          style={{ willChange: 'transform' }}
         >
           <source src="/hero_video.mp4" type="video/mp4" />
           Your browser does not support the video tag.

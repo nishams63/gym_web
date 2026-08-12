@@ -9,12 +9,12 @@ export const SmokeEffect = () => {
     const ctx = canvas.getContext('2d');
     let animationFrameId;
     let lastTime = 0;
-    const targetFPS = 30; // Cap at 30fps — purely decorative, no need for 60fps
+    const targetFPS = 20; // Cap at 20fps — purely decorative ambient effect
     const frameInterval = 1000 / targetFPS;
 
     const resize = () => {
-      // Use lower resolution canvas for performance (render at 50% then CSS scale up)
-      const dpr = Math.min(window.devicePixelRatio, 1);
+      // Use lower resolution canvas for performance (render at 40% then CSS scale up)
+      const dpr = 0.4;
       const parentW = canvas.parentElement ? canvas.parentElement.clientWidth : window.innerWidth;
       const parentH = canvas.parentElement ? canvas.parentElement.clientHeight : window.innerHeight;
       canvas.width = Math.floor(parentW * dpr);
@@ -23,9 +23,9 @@ export const SmokeEffect = () => {
     resize();
     window.addEventListener('resize', resize);
 
-    // Reduced particle counts for performance
-    const fogCount = 14;
-    const emberCount = 16;
+    // Minimal particle counts for performance
+    const fogCount = 8;
+    const emberCount = 10;
     const particles = [];
 
     class FogParticle {

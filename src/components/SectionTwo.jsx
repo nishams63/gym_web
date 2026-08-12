@@ -55,10 +55,12 @@ export const SectionTwo = () => {
           autoPlay
           muted
           playsInline
+          preload="none"
           onEnded={handleVideoEnd}
           className={`w-full h-full object-cover object-center scale-[1.08] filter contrast-[1.08] brightness-[0.88] select-none transition-opacity duration-1000 ${
             isVideoEnded ? 'opacity-0' : 'opacity-100'
           }`}
+          style={{ willChange: 'transform' }}
         >
           <source src="/section2_video.mp4" type="video/mp4" />
           Your browser does not support the video tag.
@@ -68,6 +70,7 @@ export const SectionTwo = () => {
         <img
           src="/section2_end.png"
           alt="Musashi Warrior Static End View"
+          loading="lazy"
           className={`absolute inset-0 w-full h-full object-cover object-center filter contrast-[1.08] brightness-[0.92] select-none transition-opacity duration-1000 ${
             isVideoEnded ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
           }`}
